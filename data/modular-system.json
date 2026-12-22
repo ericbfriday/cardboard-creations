@@ -1,0 +1,843 @@
+{
+  "schemaVersion": "1.0.0",
+  "module": {
+    "inches": 6,
+    "why": "Two modules are a foot, so every joint lands on a mark already on the tape measure. 6 in is also the big-block brick module: every EverBlock is 6 in tall on a 3 in grid with a 12 × 6 × 6 in full block, and the Bankers Box play bricks are 12 × 6 × 3 in and 6 × 6 × 3 in.",
+    "sources": [
+      { "label": "EverBlock FAQ: block sizes", "url": "https://www.everblocksystems.com/everblock-faq" },
+      { "label": "Bankers Box at Play building bricks, model 1230801", "url": "https://www.amazon.com/Bankers-Box-Cardboard-Building-1230801/dp/B08MKVWCM2" }
+    ]
+  },
+  "board": { "thickness": 0.125, "glueTab": 1.25 },
+  "rules": [
+    {
+      "id": "module",
+      "name": "One module",
+      "value": "6 in",
+      "rule": "Every block is a whole number of modules long, wide and tall, and every joint between rails and panels lands on a module line.",
+      "why": "Any block then lines up with any other, and two modules make a foot."
+    },
+    {
+      "id": "round-down",
+      "name": "Round down",
+      "value": "Offcuts become strips",
+      "rule": "A box side that is not a whole number of modules is cut to the next smaller module; what is left over becomes a strip or a Z-clip.",
+      "why": "Boxes come in odd sizes (22, 26 and 27 in among them); the system does not depend on any one box."
+    },
+    {
+      "id": "slit",
+      "name": "Cut slit",
+      "value": "One saw cut",
+      "rule": "A panel slit is one straight cut along the middle of the face. Test it with a scrap of the panel's own board: it should need a firm push. Too tight, and a second cut right beside the first widens it.",
+      "why": "Cardboard 101 has slots cut slightly thinner than the board so friction holds; the Exploratorium widens a slot with two cuts next to each other.",
+      "sources": [
+        {
+          "label": "Cardboard 101, Inventionland Institute (PDF, p. 9)",
+          "url": "https://inventionlandeducation.com/wp/wp-content/uploads/2020/05/Cardboard-101.pdf"
+        },
+        {
+          "label": "Exploratorium Tinkering Studio: Make Your Own Construction Set",
+          "url": "https://www.exploratorium.edu/tinkering/our-work/creative-constructions/slotted-construction"
+        }
+      ]
+    },
+    {
+      "id": "fold-slot",
+      "name": "Folded slot",
+      "value": "Two scores",
+      "rule": "A folded slot is two score lines a hair under two board thicknesses apart: 3/16 in for 1/8 in board, 1/4 in for 3/16 in board.",
+      "why": "The gap left between the folds is one thickness, less the curve of the fold, so the slot grips."
+    },
+    {
+      "id": "seam",
+      "name": "Tuck seam",
+      "value": "No tape",
+      "rule": "Wrap the strip into a tube and push the tapered tab through the slit from the outside. The tab springs open behind the face.",
+      "why": "It is the cereal-box tuck: it holds until it is pulled back out, and it comes apart for storage. Cardboard 101 describes the same idea as tab-n-slot, a tapered tab whose sprung ends retain it in the mating part.",
+      "sources": [
+        {
+          "label": "Cardboard 101, Inventionland Institute (PDF, p. 9)",
+          "url": "https://inventionlandeducation.com/wp/wp-content/uploads/2020/05/Cardboard-101.pdf"
+        }
+      ]
+    },
+    {
+      "id": "bond",
+      "name": "Bays in line",
+      "value": "Panel over rail",
+      "rule": "Every panel sits square over its rail, a bay two modules wide. Its foot stands on the floor of the rail below and its head meets the foot of the panel above inside the next course, so a panel is one bay tall: three modules.",
+      "why": "A panel that only hangs in a slit by friction sinks to the bottom of the rail and stops some 6 in short of the course above. One exactly a bay tall is seated by gravity."
+    },
+    {
+      "id": "post",
+      "name": "Corner posts",
+      "value": "Rails on end",
+      "rule": "A corner post is a column of plain rails stood on end, capped with a node where the height is odd. It stands in the inside corner, its two outer faces on the wall planes. Rails butt against it, end to end, and a butt joint gives a connector nothing to clamp: tape across each joint on both faces, or lay a strip over the joint and put a scru through each end of the strip, one into the post and one into the rail.",
+      "why": "A post one course high leaves a 6 in slot at every corner of every panel row. A column the full height closes the corner, and gives the roof a support at each corner. A scru joins layers of board face to face, and the open end of a rail offers it no layer to grip.",
+      "sources": [
+        {
+          "label": "Makedo FAQ: a Scru connects layers of cardboard",
+          "url": "https://www.make.do/pages/faqs"
+        }
+      ]
+    },
+    {
+      "id": "flutes",
+      "name": "Flutes upright",
+      "value": "Never fold along a flute",
+      "rule": "Stand panels with the flutes running up and down, and score across the flutes, never along them.",
+      "why": "Cardboard 101: board has excellent compression strength when force is applied on the axis of the corrugations, so upright flutes work as columns.",
+      "sources": [
+        {
+          "label": "Cardboard 101, Inventionland Institute (PDF, pp. 2-3)",
+          "url": "https://inventionlandeducation.com/wp/wp-content/uploads/2020/05/Cardboard-101.pdf"
+        }
+      ]
+    },
+    {
+      "id": "air",
+      "name": "Two ways for air",
+      "value": "Door + window or skylight",
+      "rule": "Every enclosed plan keeps a door and at least one window panel or an open skylight, and nothing is parked in front of them.",
+      "why": "The ASTM F963 toy standard's confined-space clause, written for toys of impermeable material, asks for two unobstructed openings of 1 sq in at least 6 in apart. Cardboard is not covered, but it is a habit worth copying, and open sight lines keep a child in view.",
+      "sources": [
+        {
+          "label": "ASTM F963-11, section 4.16.1 (full text, Law.Resource.Org)",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/003/astm.f963.2011.html"
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "name": "Stay on the floor",
+      "value": "Nobody on top",
+      "rule": "Nobody sits, stands or climbs on a fort. Weight the base course with books or tape it to the floor, and keep it away from heaters, lamps and cords.",
+      "why": "Kidz Forts, which sells cardboard forts, tells customers not to let children sit or climb on top and to keep forts away from heat sources; the CPSC's Anchor It! campaign asks for anything a child could pull over to be anchored.",
+      "sources": [
+        {
+          "label": "Kidz Forts: fort kit safety",
+          "url": "https://kidzforts.com/pages/safety"
+        },
+        {
+          "label": "CPSC Anchor It! campaign",
+          "url": "https://www.anchorit.gov/"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "rail",
+      "code": "MB-01",
+      "name": "Rail",
+      "family": "fold",
+      "size": [
+        12,
+        6,
+        6
+      ],
+      "tagline": "12 × 6 × 6 in",
+      "summary": "An open square tube that lies along a wall. A slit along the middle of its top face and another along its bottom face take the edges of the panels above and below, so one rail carries two rows.",
+      "role": "The footing along the floor, the course between panel rows and the cap under the roof. Stood on end it is a corner post; stacked, it is the brick of the system.",
+      "minutes": 10,
+      "fold": {
+        "section": 6,
+        "length": 12,
+        "seam": {
+          "tab": 1.5,
+          "inset": 0.75,
+          "tipInset": 1,
+          "endInset": 0.75
+        },
+        "ends": {
+          "under": 2.5,
+          "over": 3.25,
+          "notchW": 1,
+          "notchD": 1.5,
+          "tabW": 0.75,
+          "tabL": 1,
+          "tabTip": 0.5,
+          "chamfer": 0.25
+        }
+      },
+      "slots": [
+        "2",
+        "4"
+      ],
+      "slotVariants": {
+        "Plain (for stacking, or on end as a post)": [],
+        "Course (top and bottom)": [
+          "2",
+          "4"
+        ]
+      },
+      "steps": [
+        "Cut one strip 25 1/2 × 12 in from the band of a moving box: four faces 6 in wide and the tapered tab.",
+        "Saw the seam slit: a straight cut 3/4 in in from the left edge, from 3/4 in below the top edge to 3/4 in above the bottom.",
+        "Saw one slit along the middle of face 2 and another along the middle of face 4, each running the full length of the strip. Test each with a scrap of the panel board: a firm push is right. Too tight, and a second cut beside the first widens it.",
+        "Score the five upright lines, wrap the strip into a tube and push the tab through the seam slit from the outside."
+      ],
+      "uses": [
+        "Base course along the floor",
+        "Course between two panel rows",
+        "Cap course that holds the roof edges",
+        "Corner posts: stood on end, plain",
+        "Stacked bricks for counters and keeps"
+      ],
+      "tip": "Finished rails nest inside one another: ten store in the space of one."
+    },
+    {
+      "id": "node",
+      "code": "MB-02",
+      "name": "Node",
+      "family": "fold",
+      "size": [
+        6,
+        6,
+        6
+      ],
+      "tagline": "6 × 6 × 6 in",
+      "summary": "An open cube. Laid on its side with two opposite slits facing up and down, it is a 6 in rail that ends a wall in a half bay; stood on end with three slits, it is the post where a wall branches.",
+      "role": "Half rails, joints between panels end to end, the post of a branch wall, and the cap of a corner post.",
+      "minutes": 6,
+      "fold": {
+        "section": 6,
+        "length": 6,
+        "seam": {
+          "tab": 1.5,
+          "inset": 0.75,
+          "tipInset": 1,
+          "endInset": 0.75
+        },
+        "ends": {
+          "under": 2.5,
+          "over": 3.25,
+          "notchW": 1,
+          "notchD": 1.5,
+          "tabW": 0.75,
+          "tabL": 1,
+          "tabTip": 0.5,
+          "chamfer": 0.25
+        }
+      },
+      "slots": [
+        "2",
+        "3"
+      ],
+      "slotVariants": {
+        "Corner (adjoining faces)": [
+          "2",
+          "3"
+        ],
+        "Half rail or straight joint (opposite faces)": [
+          "2",
+          "4"
+        ],
+        "T-junction (three faces)": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "steps": [
+        "Cut one strip 25 1/2 × 6 in from the band of any box at least 6 in tall.",
+        "Saw the seam slit: a straight cut 3/4 in in from the left edge, from 3/4 in in from each end.",
+        "Saw a slit along the middle of face 2 and along face 3 for a corner, along faces 2 and 4 for a half rail or a straight joint, all three for a branch. Test the fit with a scrap of the panel board.",
+        "Score the five upright lines, wrap the strip into a tube and tuck the tab through the seam slit."
+      ],
+      "uses": [
+        "Half rail: on its side, slits up and down",
+        "Straight joints: slits on opposite faces",
+        "T-junctions: three slits"
+      ],
+      "tip": "Cap a post with the seam face outward and the slits facing into the fort."
+    },
+    {
+      "id": "panel",
+      "code": "MB-03",
+      "name": "Panel",
+      "family": "flat",
+      "size": [
+        12,
+        18,
+        0.125
+      ],
+      "tagline": "12 × 18 in",
+      "summary": "A plain rectangle two modules wide and three tall: exactly one bay of wall. Its lower 6 in stand inside the rail below and 12 in show.",
+      "role": "Every panel row of a wall.",
+      "minutes": 5,
+      "flat": {
+        "w": 12,
+        "h": 18
+      },
+      "steps": [
+        "Cut a 12 × 18 in rectangle. A band at least 12 in tall gives one for every 18 in of its length.",
+        "Stand it with the flutes running up and down: corrugated board is strongest with its flutes perpendicular to the floor.",
+        "No tabs and no holes: the rails do the joining. If a joint works loose later, a Z-clip or two strips taped across the seam on the inside take the load."
+      ],
+      "uses": [
+        "Panel rows on every wall of a fort"
+      ],
+      "tip": "A box lid left taped is a double-layer panel: cut it as one piece and keep the tape."
+    },
+    {
+      "id": "half-panel",
+      "code": "MB-04",
+      "name": "Half panel",
+      "family": "flat",
+      "size": [
+        6,
+        18,
+        0.125
+      ],
+      "tagline": "6 × 18 in",
+      "summary": "Half a panel: one module wide, three tall. It ends a wall whose bays leave a half bay over.",
+      "role": "The last piece of a wall that leaves one module over inside its posts, and the panel for narrow boxes: the long flaps of most moving boxes are already close.",
+      "minutes": 3,
+      "flat": {
+        "w": 6,
+        "h": 18
+      },
+      "steps": [
+        "Cut a 6 × 18 in rectangle. A long flap 18 in or more long gives one.",
+        "Keep the flutes along the 18 in edge: its lower 6 in are the foot that stands in the rail."
+      ],
+      "uses": [
+        "Half bay at the end of a wall",
+        "Short walls and low screens"
+      ],
+      "tip": "Two half panels butted inside a straight-joint node make a full panel."
+    },
+    {
+      "id": "window-panel",
+      "code": "MB-05",
+      "name": "Window panel",
+      "family": "flat",
+      "size": [
+        12,
+        18,
+        0.125
+      ],
+      "tagline": "12 × 18 in, 6 × 6 in opening",
+      "summary": "A panel with a module-sized hole in the part that shows. Swap one for a plain panel wherever you want to see in.",
+      "role": "Light, air and a way to keep an eye on the players inside.",
+      "minutes": 9,
+      "flat": {
+        "w": 12,
+        "h": 18
+      },
+      "opening": {
+        "w": 6,
+        "h": 6,
+        "top": 3
+      },
+      "steps": [
+        "Cut a 12 × 18 in panel.",
+        "Measure 3 in down from the top edge and 3 in in from each side and cut the 6 × 6 in opening. Poke a start hole with the Safe-Saw tip or the Hole Punch, saw round the square, and soften the edges.",
+        "Put it at a child's eye level, not beside a door."
+      ],
+      "uses": [
+        "Windows in any panel row",
+        "Serving hatches for a shop counter"
+      ],
+      "tip": "Windows on more than one wall keep air moving and keep a child in view."
+    },
+    {
+      "id": "roof",
+      "code": "MB-06",
+      "name": "Roof square",
+      "family": "flat",
+      "size": [
+        12,
+        12,
+        0.125
+      ],
+      "tagline": "12 × 12 in",
+      "summary": "A plain square that lies flat on the cap course, its outer edge dropped into the slit of the cap rail.",
+      "role": "The roof ring: one row along each wall, the middle left open to the sky.",
+      "minutes": 4,
+      "flat": {
+        "w": 12,
+        "h": 12
+      },
+      "steps": [
+        "Cut a 12 × 12 in square.",
+        "Lay it on the cap course with one edge over the slit of the cap rail, and press that edge down into the slit.",
+        "Leave the middle of the roof open as a skylight, or close it with more squares and tape."
+      ],
+      "uses": [
+        "Roof ring on any walled plan",
+        "The top of a counter made of stacked rails"
+      ],
+      "tip": "The squares that meet over a corner rest on the top of the corner post."
+    },
+    {
+      "id": "zclip",
+      "code": "MB-07",
+      "name": "Z-clip",
+      "family": "flat",
+      "size": [
+        12,
+        4.5,
+        0.125
+      ],
+      "tagline": "12 × 4 1/2 in, folded",
+      "summary": "A strip folded like a fan. Its two narrow slots grip the edges of two panels end to end, so it splices rows where a rail is more than you need.",
+      "role": "Splints across a seam, a brace over a door, and low screens made of half panels.",
+      "minutes": 3,
+      "flat": {
+        "w": 12,
+        "h": 4.5,
+        "folds": [
+          1,
+          1.1875,
+          3.1875,
+          3.375
+        ]
+      },
+      "steps": [
+        "Cut a strip 12 × 4 1/2 in from any box.",
+        "Score across it at 1, 1 3/16, 3 3/16 and 3 3/8 in from one long edge.",
+        "Fold it into a fan, up and down. The two narrow folds are the slots. Fold a test clip from a scrap first: a panel edge should slide in with a push. Too tight, and the second score of each pair moves 1/16 in further out.",
+        "Slide one panel edge into each slot; the 2 in middle lies along the joint."
+      ],
+      "uses": [
+        "Repair splint for a torn joint",
+        "Low screens of half panels",
+        "Splint across the joint of two panels"
+      ],
+      "tip": "For 3/16 in board, move each narrow pair to 1/4 in apart."
+    },
+    {
+      "id": "strip",
+      "code": "MB-08",
+      "name": "Strip",
+      "family": "flat",
+      "size": [
+        12,
+        4,
+        0.125
+      ],
+      "tagline": "12 × 4 in",
+      "summary": "A 4 in strip, the offcut of nearly every box. Folded to an angle it becomes a stiff post; slotted halfway through, strips weave into a lattice.",
+      "role": "Braces, lintels, frames and see-through screens.",
+      "minutes": 2,
+      "flat": {
+        "w": 12,
+        "h": 4,
+        "folds": [
+          1
+        ],
+        "lattice": {
+          "depth": 2,
+          "at": [
+            3,
+            9
+          ]
+        }
+      },
+      "steps": [
+        "Cut a strip 12 × 4 in.",
+        "For an angle, score 1 in from one long edge and fold to 90 degrees: an angle is many times stiffer than a flat strip.",
+        "For a lattice, saw slots 2 in deep at 3 in and 9 in: from the top edge of one strip and the bottom edge of the next, then press the strips together."
+      ],
+      "uses": [
+        "Angle posts and frames",
+        "Lattice screens",
+        "Base ties taped along the floor"
+      ],
+      "tip": "Never cut a lattice slot deeper than halfway across a strip."
+    }
+  ],
+  "boxes": [
+    { "id": "usps-medium-1", "vendor": "USPS", "name": "Priority Mail Medium Flat Rate Box 1, top-loading", "size": [11.25, 8.75, 6], "wall": "Free from the Post Office", "available": "free", "source": "https://www.usps.com/ship/priority-mail.htm", "basis": "official" },
+    { "id": "usps-medium-2", "vendor": "USPS", "name": "Priority Mail Medium Flat Rate Box 2, side-loading", "size": [14, 12, 3.5], "wall": "Free from the Post Office", "available": "free", "source": "https://www.usps.com/ship/priority-mail.htm", "basis": "official" },
+    { "id": "usps-large", "vendor": "USPS", "name": "Priority Mail Large Flat Rate Box", "size": [12.25, 12, 6], "wall": "Free from the Post Office", "available": "free", "source": "https://www.usps.com/ship/priority-mail.htm", "basis": "official" },
+    { "id": "usps-board-game", "vendor": "USPS", "name": "Priority Mail Large Flat Rate Board Game Box", "size": [24.0625, 11.875, 3.125], "wall": "Free from the Post Office", "available": "free", "source": "https://www.usps.com/ship/priority-mail.htm", "basis": "official" },
+    { "id": "amazon-134", "vendor": "Amazon", "name": "Delivery box 134", "size": [18, 14, 5], "wall": "Single wall parcel board", "available": "recycle", "source": "https://incompetech.com/gallimaufry/amazonboxes.html", "basis": "measured", "note": "Reader-measured; no official Amazon size list was found." },
+    { "id": "amazon-170", "vendor": "Amazon", "name": "Delivery box 170 (Z17)", "size": [19, 14, 8], "wall": "Single wall parcel board", "available": "recycle", "source": "https://incompetech.com/gallimaufry/amazonboxes.html", "basis": "measured", "note": "Reader-measured; no official Amazon size list was found." },
+    { "id": "amazon-1b3", "vendor": "Amazon", "name": "Delivery box 1B3 (B4C)", "size": [15, 13, 11], "wall": "Single wall parcel board", "available": "recycle", "source": "https://incompetech.com/gallimaufry/amazonboxes.html", "basis": "measured", "note": "Reader-measured; no official Amazon size list was found." },
+    { "id": "amazon-1bb", "vendor": "Amazon", "name": "Delivery box 1BB (B4G, BFG)", "size": [19.25, 14.75, 12.25], "wall": "Single wall parcel board", "available": "recycle", "source": "https://incompetech.com/gallimaufry/amazonboxes.html", "basis": "measured", "note": "Reader-measured; no official Amazon size list was found." },
+    { "id": "amazon-d4", "vendor": "Amazon", "name": "Delivery box D4", "size": [22, 18, 12], "wall": "Single wall parcel board", "available": "recycle", "source": "https://incompetech.com/gallimaufry/amazonboxes.html", "basis": "measured", "note": "Reader-measured; no official Amazon size list was found." },
+    { "id": "amazon-pc", "vendor": "Amazon", "name": "Delivery box PC (B78)", "size": [24, 16, 13], "wall": "Single wall parcel board", "available": "recycle", "source": "https://incompetech.com/gallimaufry/amazonboxes.html", "basis": "measured", "note": "Reader-measured; no official Amazon size list was found." },
+    { "id": "amazon-b14", "vendor": "Amazon", "name": "Delivery box B14", "size": [24, 18, 8], "wall": "Single wall parcel board", "available": "recycle", "source": "https://incompetech.com/gallimaufry/amazonboxes.html", "basis": "measured", "note": "Reader-measured; no official Amazon size list was found." },
+    { "id": "amazon-q4", "vendor": "Amazon", "name": "Delivery box Q4", "size": [20, 37, 3], "wall": "Single wall parcel board", "available": "recycle", "source": "https://incompetech.com/gallimaufry/amazonboxes.html", "basis": "measured", "note": "Reader-measured; no official Amazon size list was found." },
+    { "id": "amazon-q6", "vendor": "Amazon", "name": "Delivery box Q6", "size": [37, 29, 3], "wall": "Single wall parcel board", "available": "recycle", "source": "https://incompetech.com/gallimaufry/amazonboxes.html", "basis": "measured", "note": "Reader-measured; no official Amazon size list was found." },
+    { "id": "amazon-u5", "vendor": "Amazon", "name": "Delivery box U5 (B80)", "size": [40, 20, 14], "wall": "Single wall parcel board", "available": "recycle", "source": "https://incompetech.com/gallimaufry/amazonboxes.html", "basis": "measured", "note": "Reader-measured; no official Amazon size list was found." },
+    { "id": "uline-12-9-6", "vendor": "Uline", "name": "12 × 9 × 6 corrugated box", "size": [12, 9, 6], "wall": "200 lb test, single wall", "available": "buy", "price": 0.98, "source": "https://www.uline.com/Promotion/MonthlySpecial.aspx?pagename=sp000_Best_Selling_Boxes.htm", "basis": "official", "note": "Price from Uline's best-seller page, which sells by the bundle." },
+    { "id": "uline-12-10-8", "vendor": "Uline", "name": "12 × 10 × 8 corrugated box", "size": [12, 10, 8], "wall": "200 lb test, single wall", "available": "buy", "price": 1.02, "source": "https://www.uline.com/Promotion/MonthlySpecial.aspx?pagename=sp000_Best_Selling_Boxes.htm", "basis": "official", "note": "Price from Uline's best-seller page, which sells by the bundle." },
+    { "id": "uline-12-12-12", "vendor": "Uline", "name": "12 × 12 × 12 corrugated box", "size": [12, 12, 12], "wall": "200 lb test, single wall", "available": "buy", "price": 1.16, "source": "https://www.uline.com/Promotion/MonthlySpecial.aspx?pagename=sp000_Best_Selling_Boxes.htm", "basis": "official", "note": "Price from Uline's best-seller page, which sells by the bundle." },
+    { "id": "uline-16-12-8", "vendor": "Uline", "name": "16 × 12 × 8 corrugated box", "size": [16, 12, 8], "wall": "200 lb test, single wall", "available": "buy", "price": 1.37, "source": "https://www.uline.com/Promotion/MonthlySpecial.aspx?pagename=sp000_Best_Selling_Boxes.htm", "basis": "official", "note": "Price from Uline's best-seller page, which sells by the bundle." },
+    { "id": "uline-16-12-12", "vendor": "Uline", "name": "16 × 12 × 12 heavy-duty box (S-13306)", "size": [16.5, 12.5, 12.75], "wall": "275 lb test, single wall", "available": "buy", "price": 3.4, "source": "https://www.uline.com/Product/Detail/S-13306", "basis": "official", "note": "Uline lists 16 × 12 × 12 in inside; the outside measures about 1/2 in more each way, which is what the yield counts." },
+    { "id": "uline-18-18-18", "vendor": "Uline", "name": "18 × 18 × 18 corrugated box", "size": [18, 18, 18], "wall": "200 lb test, single wall", "available": "buy", "price": 2.86, "source": "https://www.uline.com/Promotion/MonthlySpecial.aspx?pagename=sp000_Best_Selling_Boxes.htm", "basis": "official", "note": "Price from Uline's best-seller page, which sells by the bundle." },
+    { "id": "uline-24-18-18", "vendor": "Uline", "name": "24 × 18 × 18 corrugated box", "size": [24, 18, 18], "wall": "200 lb test, single wall", "available": "buy", "price": 3.81, "source": "https://www.uline.com/Promotion/MonthlySpecial.aspx?pagename=sp000_Best_Selling_Boxes.htm", "basis": "official", "note": "Price from Uline's best-seller page, which sells by the bundle." },
+    { "id": "walmart-shipper", "vendor": "Walmart", "name": "Pen+Gear 12 × 8 × 10 shipping box", "size": [12, 8, 10], "wall": "Single wall, 32 ECT", "available": "buy", "price": 0.98, "source": "https://www.walmart.com/ip/117314231", "basis": "listing" },
+    { "id": "homedepot-xs", "vendor": "Home Depot", "name": "Extra-small moving box", "size": [10, 8, 10], "wall": "Single wall, recycled", "available": "buy", "price": 1.38, "source": "https://www.homedepot.com/p/The-Home-Depot-Extra-Small-Moving-Shipping-Storage-Box-20-Pack-XSB20/335763822", "basis": "listing", "note": "Sold as a 20-pack at $27.60; the price shown is per box." },
+    { "id": "homedepot-small", "vendor": "Home Depot", "name": "Small moving box", "size": [16, 10, 12], "wall": "Single wall, recycled", "available": "buy", "price": 1.98, "source": "https://www.homedepot.com/p/316235410", "basis": "listing" },
+    { "id": "homedepot-medium", "vendor": "Home Depot", "name": "Medium moving box", "size": [20, 16, 15], "wall": "Single wall, recycled", "available": "buy", "price": 2.28, "source": "https://www.homedepot.com/p/316235435", "basis": "listing" },
+    { "id": "homedepot-large", "vendor": "Home Depot", "name": "Large moving box", "size": [26, 16, 15], "wall": "Single wall, recycled", "available": "buy", "price": 2.98, "source": "https://www.homedepot.com/p/316324894", "basis": "listing" },
+    { "id": "homedepot-xl", "vendor": "Home Depot", "name": "Extra-large moving box", "size": [24, 20, 20], "wall": "Single wall, recycled", "available": "buy", "source": "https://www.homedepot.com/p/The-Home-Depot-Extra-Large-Moving-Shipping-Storage-Box-with-Handles-150-Pack-XLBOX150/316847680", "basis": "listing", "note": "Size from the 150-pack listing; no single-box price is catalogued." },
+    { "id": "lowes-small", "vendor": "Lowe's", "name": "Small moving box", "size": [16, 12, 12], "wall": "Single wall, 32 ECT", "available": "buy", "price": 2.48, "source": "https://www.lowes.com/pd/5015199531", "basis": "listing" },
+    { "id": "lowes-medium", "vendor": "Lowe's", "name": "Medium moving box", "size": [18, 16, 18], "wall": "Single wall, 32 ECT", "available": "buy", "price": 3.08, "source": "https://www.lowes.com/pd/3265417", "basis": "listing" },
+    { "id": "lowes-large", "vendor": "Lowe's", "name": "Large moving box", "size": [24, 18, 18], "wall": "Single wall, 32 ECT", "available": "buy", "price": 3.48, "source": "https://www.lowes.com/pd/5015199527", "basis": "listing" },
+    { "id": "lowes-xl", "vendor": "Lowe's", "name": "Extra-large moving box", "size": [22, 21.5, 22], "wall": "Single wall, 32 ECT", "available": "buy", "price": 4.98, "source": "https://www.lowes.com/pd/50342442", "basis": "listing" },
+    { "id": "uhaul-small", "vendor": "U-Haul", "name": "Small moving box", "size": [16.375, 12.625, 12.625], "wall": "32 ECT", "available": "buy", "price": 1.85, "source": "https://www.uhaul.com/MovingSupplies/Boxes/Standard-Sized-Moving-Boxes/Small-Moving-Box/?id=3245", "basis": "official", "note": "Cheaper by the bundle: 25 for $37.25." },
+    { "id": "uhaul-medium", "vendor": "U-Haul", "name": "Medium moving box", "size": [18.125, 18, 16], "wall": "Single wall, 32 ECT", "available": "buy", "price": 2.39, "source": "https://www.uhaul.com/MovingSupplies/Boxes/Standard-Sized-Moving-Boxes/Medium-Moving-Box/?id=2793", "basis": "official", "note": "Cheaper by the bundle: 20 for $39.80." },
+    { "id": "uhaul-large", "vendor": "U-Haul", "name": "Large moving box", "size": [18, 18, 24], "wall": "Single wall, 32 ECT", "available": "buy", "price": 3.16, "source": "https://www.uhaul.com/MovingSupplies/Boxes/Standard-Sized-Moving-Boxes/Large-Moving-Box/?id=2753", "basis": "official", "note": "Cheaper by the bundle: $41.70 for 15 at $2.78 each." },
+    { "id": "uhaul-xl", "vendor": "U-Haul", "name": "Extra-large moving box", "size": [24, 18, 24], "wall": "Single wall, 32 ECT", "available": "buy", "price": 4.49, "source": "https://www.uhaul.com/MovingSupplies/Boxes/Standard-Sized-Moving-Boxes/Extra-Large-Moving-Box/?id=3588", "basis": "official", "note": "Cheaper by the bundle: $37.80 for 10 at $3.78 each." },
+    { "id": "uhaul-heavy-medium", "vendor": "U-Haul", "name": "Medium heavy-duty moving box", "size": [18.125, 18, 16], "wall": "Double wall, 48 ECT", "available": "buy", "price": 4.95, "source": "https://www.uhaul.com/MovingSupplies/Boxes/Double-Wall-Boxes/Heavy-Duty-Medium-Moving-Box-Double-Walled-18-1-8%E2%80%9D-x-18%E2%80%9D-x-16%E2%80%9D/?id=22188", "basis": "official", "note": "Sold singly, not by the bundle. Double wall is thicker board than the rail and node patterns assume; it suits the flat blocks." },
+    { "id": "walmart-small", "vendor": "Walmart", "name": "Small moving box", "size": [17, 11, 12], "wall": "Single wall", "available": "buy", "price": 1.18, "source": "https://www.walmart.com/ip/19928758656", "basis": "listing" },
+    { "id": "walmart-medium", "vendor": "Walmart", "name": "Medium moving box", "size": [22, 13, 15], "wall": "Single wall", "available": "buy", "price": 1.86, "source": "https://www.walmart.com/ip/Walmart-Medium-Moving-Box-Kraft-1-Box-22-in-L-x-13-in-W-x-15-in-H/19619100649", "basis": "listing" },
+    { "id": "walmart-large", "vendor": "Walmart", "name": "Large moving box", "size": [27, 15, 17], "wall": "Single wall", "available": "buy", "price": 2.32, "source": "https://www.walmart.com/ip/19610012273", "basis": "listing" },
+    { "id": "target-medium", "vendor": "Target", "name": "Medium moving box, up & up", "size": [19, 14, 17], "wall": "Single wall", "available": "buy", "price": 2.99, "source": "https://www.target.com/p/medium-moving-box-up-38-up-8482/-/A-89825698", "basis": "listing" },
+    { "id": "sams-medium", "vendor": "Sam's Club", "name": "Pratt medium moving box", "size": [20, 14, 18], "wall": "Single wall", "available": "buy", "source": "https://www.samsclub.com/ip/Pratt-Medium-Multi-Box-Move-Ship-Store-20-L-x-14-D-x-18-H/15656374941", "basis": "listing", "note": "Listed online at $37.98 a pack; the pack's box count is not given." },
+    { "id": "sams-large", "vendor": "Sam's Club", "name": "Pratt large moving box", "size": [24, 16, 20], "wall": "Single wall", "available": "buy", "source": "https://www.samsclub.com/ip/Pratt-Large-Multi-Box-Move-Ship-Store-24-L-x-16-D-x-20-H/17422252165", "basis": "listing", "note": "Listed online at $46.97 a pack; the pack's box count is not given." },
+    { "id": "diapers-pampers", "vendor": "Pampers", "name": "Swaddlers Size 3, 168 count case", "size": [18, 14.88, 12.13], "wall": "Single wall", "available": "recycle", "source": "https://www.amazon.com/dp/B08QY6HT97", "basis": "listing", "note": "Size as the listing gives it; cases change with pack counts. A box a household with a toddler already has." },
+    { "id": "diapers-huggies", "vendor": "Huggies", "name": "Little Movers Size 3, 168 count case", "size": [22.25, 13.25, 8.75], "wall": "Single wall", "available": "recycle", "source": "https://www.amazon.com/dp/B0DKYP6V7Y", "basis": "listing", "note": "Size as the listing gives it; cases change with pack counts. A box a household with a toddler already has." },
+    { "id": "bankers-box", "vendor": "Fellowes", "name": "Heavy Duty storage box with lid", "size": [15, 12, 10], "wall": "Heavy-duty corrugated", "available": "buy", "price": 2.6, "source": "https://www.samsclub.com/ip/Bankers-Box-Heavy-Duty-Storage-Boxes-10-x-12-x-15-10-Pack-Kraft-Brown/13599168432", "basis": "listing", "note": "Sold as a 10-pack at $25.96; the price shown is per box." }
+  ],
+  "recipes": [
+    {
+      "id": "pl-01",
+      "code": "PL-01",
+      "name": "Crawl-In Nook",
+      "tagline": "One panel row with a roof: a first fort for the youngest builder.",
+      "kind": "walls",
+      "footprint": [
+        6,
+        6
+      ],
+      "rows": 1,
+      "walls": [
+        {
+          "side": "south",
+          "door": {
+            "from": 1,
+            "to": 5,
+            "rows": [
+              1
+            ]
+          }
+        },
+        {
+          "side": "north",
+          "windows": [
+            {
+              "from": 1,
+              "row": 1
+            }
+          ]
+        },
+        {
+          "side": "east",
+          "windows": [
+            {
+              "from": 1,
+              "row": 1
+            }
+          ]
+        },
+        {
+          "side": "west",
+          "windows": [
+            {
+              "from": 1,
+              "row": 1
+            }
+          ]
+        }
+      ],
+      "ageFit": "collab",
+      "steps": [
+        "Stand the four corner posts: two plain rails on end at each corner, one on another, set into the inside corner so that their outer faces are the wall planes.",
+        "Lay the base course: two rails along each wall, butted against the posts, slits up.",
+        "Stand the row-1 panels foot first in the slits of the base rails: a window panel at the back and one at each side, nothing along the front wall, which stays open as the door.",
+        "Drop the cap course over the panel heads and butt its rails against the posts. The two front rails meet over the open front with no panel to hold them, so tape a strip along the inside of the course over their joint: the front of the course then acts as one lintel.",
+        "Lay the roof squares with their outer edges down in the cap slits and the middle open to the sky. Then bridge every rail end to its post: tape across the joint inside and out, or lay an offcut strip over it on each face and put a scru through each end of each strip."
+      ],
+      "safetyNote": "The door is 24 in wide and 12 in tall over a 6 in rail to step over: a crawl-in for a small child, not a walk-in. Nobody sits or climbs on the roof; tape the base rails down or weigh them with books."
+    },
+    {
+      "id": "pl-02",
+      "code": "PL-02",
+      "name": "Reading Nook",
+      "tagline": "Two panel rows and a door 30 in tall: room to sit inside with a pillow and a book.",
+      "kind": "walls",
+      "footprint": [
+        10,
+        6
+      ],
+      "rows": 2,
+      "walls": [
+        {
+          "side": "south",
+          "door": {
+            "from": 3,
+            "to": 7,
+            "rows": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "side": "north",
+          "windows": [
+            {
+              "from": 1,
+              "row": 1
+            },
+            {
+              "from": 7,
+              "row": 2
+            }
+          ]
+        },
+        {
+          "side": "east",
+          "windows": [
+            {
+              "from": 1,
+              "row": 1
+            }
+          ]
+        },
+        {
+          "side": "west",
+          "windows": [
+            {
+              "from": 3,
+              "row": 2
+            }
+          ]
+        }
+      ],
+      "ageFit": "collab",
+      "steps": [
+        "Stand the four corner posts: three plain rails on end at each corner, one on another and capped with a node, set into the inside corner.",
+        "Lay the base course: four rails along the front and back walls and two along each side, butted against the posts, slits up.",
+        "Stand the row-1 panels foot first in the slits of the base rails, each square over its rail. Leave out the two over the door: they are the whole middle of the front wall.",
+        "Lower the middle course over the panel heads. Leave out its two rails over the door, so the opening stays clear at knee height.",
+        "Stand the row-2 panels the same way, then drop the cap course over their heads.",
+        "Over the door the cap rails have no panel to hold them. Tape a strip along the inside of the cap course over each of its three joints above the opening: the four front rails then act as one lintel.",
+        "Lay the roof ring with its outer edges down in the cap slits and the skylight open. Then bridge every rail end to its post: tape across the joint inside and out, or lay an offcut strip over it on each face and put a scru through each end of each strip."
+      ],
+      "safetyNote": "The walls stand on their own rails, but a fort this tall should be anchored: tape the base course to the floor or weigh it with books inside. Nobody on the roof; keep heaters, lamps and cords away."
+    },
+    {
+      "id": "pl-03",
+      "code": "PL-03",
+      "name": "Walk-In Fort",
+      "tagline": "Three rows and a door 48 in tall: big enough for two builders and a lamp-free lantern.",
+      "kind": "walls",
+      "footprint": [
+        10,
+        10
+      ],
+      "rows": 3,
+      "walls": [
+        {
+          "side": "south",
+          "door": {
+            "from": 3,
+            "to": 7,
+            "rows": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "side": "north",
+          "windows": [
+            {
+              "from": 1,
+              "row": 1
+            },
+            {
+              "from": 7,
+              "row": 3
+            }
+          ]
+        },
+        {
+          "side": "east",
+          "windows": [
+            {
+              "from": 1,
+              "row": 1
+            },
+            {
+              "from": 7,
+              "row": 3
+            }
+          ]
+        },
+        {
+          "side": "west",
+          "windows": [
+            {
+              "from": 3,
+              "row": 2
+            }
+          ]
+        }
+      ],
+      "ageFit": "collab",
+      "steps": [
+        "Stand the four corner posts: five plain rails on end at each corner, one on another, set into the inside corner.",
+        "Lay the base course: four rails along each wall, butted against the posts, slits up.",
+        "Stand the row-1 panels foot first in the slits of the base rails, leaving out the two over the door.",
+        "Lower the middle course, leaving out its two rails over the door, and stand row 2 on it. Repeat for row 3: the opening stays clear from the sill to the cap.",
+        "Drop the cap course over the row-3 heads. Tape a strip along the inside of the cap course over each of its three joints above the door: the four front rails then act as one lintel.",
+        "Lay the roof ring with its outer edges down in the cap slits and the skylight open. Then bridge every rail end to its post: tape across the joint inside and out, or lay an offcut strip over it on each face and put a scru through each end of each strip."
+      ],
+      "safetyNote": "Five-foot walls catch a push. Anchor the base course to the floor, build away from furniture a child could climb, and nobody on the roof."
+    },
+    {
+      "id": "pl-04",
+      "code": "PL-04",
+      "name": "Castle Keep",
+      "tagline": "Rails laid log-cabin style into a hollow tower with a flag on top.",
+      "kind": "stack",
+      "stack": {
+        "pattern": [
+          [
+            [
+              0,
+              0,
+              "x"
+            ],
+            [
+              2,
+              0,
+              "x"
+            ],
+            [
+              0,
+              3,
+              "x"
+            ],
+            [
+              2,
+              3,
+              "x"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "y"
+            ],
+            [
+              0,
+              2,
+              "y"
+            ],
+            [
+              3,
+              0,
+              "y"
+            ],
+            [
+              3,
+              2,
+              "y"
+            ]
+          ]
+        ],
+        "courses": 6
+      },
+      "ageFit": "solo",
+      "steps": [
+        "Lay four rails in a square, two along the front and two along the back.",
+        "Lay the next course the other way round, four rails crossing the first at the corners.",
+        "Keep alternating courses. Each rail spans two rails below it, so the tower locks together as it rises.",
+        "Top it with a paper towel tube flag pole taped to the inside of one wall."
+      ],
+      "safetyNote": "A keep is for looking at, not leaning on: it is hollow. Keep it to six courses and away from anything a child might pull it onto."
+    },
+    {
+      "id": "pl-05",
+      "code": "PL-05",
+      "name": "Shop Counter",
+      "tagline": "Three courses of rails under a panel top: a market stall, a desk, a stage.",
+      "kind": "stack",
+      "stack": {
+        "pattern": [
+          [
+            [
+              0,
+              0,
+              "x"
+            ],
+            [
+              2,
+              0,
+              "x"
+            ],
+            [
+              4,
+              0,
+              "x"
+            ],
+            [
+              6,
+              0,
+              "x"
+            ],
+            [
+              0,
+              1,
+              "x"
+            ],
+            [
+              2,
+              1,
+              "x"
+            ],
+            [
+              4,
+              1,
+              "x"
+            ],
+            [
+              6,
+              1,
+              "x"
+            ]
+          ]
+        ],
+        "courses": 3,
+        "tops": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "ageFit": "collab",
+      "steps": [
+        "Lay four rails in a row, twice, side by side: the first course of the counter.",
+        "Lay two more courses the same way, joints lined up so the counter stays square.",
+        "Lay the four roof squares on top. Their weight holds the courses together.",
+        "Cut a serving window in a half panel stood on the counter, or hang a towel from two strips."
+      ],
+      "safetyNote": "The top holds a toy cash box, not a child. Do not let anybody sit on or pull up on the counter."
+    }
+  ]
+}

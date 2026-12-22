@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "defaultLabels": {
+    "soloMaker": "Ages 6–8 Solo",
+    "collabMaker": "Ages 3–5 Play-In / Collab",
+    "quickBuild": "15-Minute Craft",
+    "bigBuild": "Weekend Fort"
+  },
+  "materialCategories": [
+    "Shipping Boxes",
+    "Paper Towel Tubes",
+    "Egg Cartons",
+    "Thin Packaging"
+  ],
+  "tools": [
+    {
+      "id": "makedo-safe-saw",
+      "name": "Makedo Safe-Saw System",
+      "productUrl": "https://www.make.do/products/makedo-safe-saw",
+      "guideUrl": "https://hub.make.do/education/maker-academy/how-to-use-the-makedo-tools",
+      "mechanism": "Hand-powered steel blade with no sharp edges; graded small teeth (clean cuts on thin board) and large teeth (fast cuts on thick board).",
+      "thicknessLimit": "Handles thick and thin corrugated cardboard; best on shapes >=2 in (50 mm) wide.",
+      "fasteners": {
+        "scru": "Connects up to 3 layers of corrugated cardboard.",
+        "scruPlus": "Connects up to 5 layers; also mounts 3D-printed hinges and brackets.",
+        "scruDriver": "Twisting tool (righty-tighty to connect, lefty-loosey to remove)."
+      },
+      "ageGuidance": "Independently tested to 3+; recommended 5+ (4+ with adult help; 6+ or 7+ independent). Under 3 not advised unsupervised (choking hazard: small Scrus).",
+      "certifications": ["ASTM F963", "Canada SOR", "EU REACH / EN71", "AS/NZS 8124"],
+      "proTips": [
+        "Softens the cut edge as you saw, reducing paper cuts on wearable shields and crawl-through doors.",
+        "Use the Fold-Roller or poke holes ~1 in apart along a line, then 'join the dots' for easy curves and windows."
+      ]
+    },
+    {
+      "id": "chompsaw",
+      "name": "ChompShop ChompSaw (SAW-001)",
+      "productUrl": "https://chompshop.com/products/chompsaw",
+      "accessoriesUrl": "https://chompshop.com/products/table-accessories-set",
+      "learnUrl": "https://learn.chompshop.com/",
+      "mechanism": "High-speed oscillating hole-punch action inside a metal safety guard; collects half-moon scraps in a pull-out dust tray.",
+      "thicknessLimit": "Up to 3 mm thick cardboard or paper products only. Never cut metal.",
+      "specs": {
+        "dimensions": "~10 × 10 × 4 in",
+        "weight": "5.5 lbs",
+        "power": "22 V DC, 2.5 A, 55 W max (User Manual v2.1.3)",
+        "unverifiedOfficialSpecs": "Throat depth, min turning radius, and operating dB are not published in retrieved official docs."
+      },
+      "accessories": [
+        "Attachable Fence (1/4 to 3 1/2 in straight rip cuts)",
+        "Circle Guide (inch/cm radius scales, perpendicular T-guide)",
+        "Angle Guide (15-degree tick marks)",
+        "Hole Punch (interior start holes and pivots)",
+        "Scoring Tool (creases and compressing thick cardboard paths)"
+      ],
+      "ageGuidance": "Recertified for ages 3+ in March 2025. Note: legacy User Manual v2.1.3 still lists 8+ wording and instructs constant adult supervision due to a very warm cutting head.",
+      "ageSources": {
+        "recertification": "https://chompshop.com/blogs/product-updates/our-chompsaw-is-certified-for-ages-3",
+        "manual": "https://cdn.chompshop.com/pdfs/Chompshop_ChompSaw_UserManual_v2.1.3.pdf"
+      },
+      "certifications": ["ASTM F963 & CPSIA", "CCPSA", "EN IEC 62115 & EN71 (CE/UKCA)", "AS/NZS ISO 8124"],
+      "proTips": [
+        "If cardboard slightly resists feeding, compress the path first with the blunt end of the Scoring Tool.",
+        "Store the power cord under the lid when putting the ChompSaw away."
+      ]
+    }
+  ],
+  "joineryGuide": [
+    {
+      "id": "slot",
+      "name": "Interlocking Slot Joint",
+      "strength": "Medium (high when cross-braced)",
+      "hardwareNeeded": "None",
+      "howTo": "Cut matching slits up to halfway across two pieces and slide together at 90 degrees. Use thin V-wedges or double-cut channels for thicker corrugated board.",
+      "bestFor": "Tabletop creature kits, freestanding trees, interlocking castle walls."
+    },
+    {
+      "id": "tab-and-slot",
+      "name": "Tab & Slot Joint",
+      "strength": "High",
+      "hardwareNeeded": "None (optional tape/glue/Scru)",
+      "howTo": "Leave protruding tabs on Piece A that drop cleanly into matching interior slots cut into Piece B.",
+      "bestFor": "Weekend forts, A-frame roofs, load-bearing chassis cross-slats."
+    },
+    {
+      "id": "folded-tab",
+      "name": "Folded Tab Joint",
+      "strength": "Medium (overlap layers for strength)",
+      "hardwareNeeded": "Tape, glue, or Scru",
+      "howTo": "Leave an extra edge flap along a panel, score cleanly, bend 90 degrees, and fasten flush onto the mating panel.",
+      "bestFor": "Egg carton bots, quick corner seams, rapid prototypes."
+    },
+    {
+      "id": "flange-tab",
+      "name": "Flange Tab Joint (+ Donut Ring)",
+      "strength": "Low alone; Medium-High with ring",
+      "hardwareNeeded": "Tape, glue, or Scru + cardboard ring",
+      "howTo": "Cut short vertical slits around a paper towel tube end, splay the tabs flat onto a panel, and cap with a cardboard donut ring to distribute load.",
+      "bestFor": "Space capsule thrusters, periscope eyepieces, marble drop chutes."
+    },
+    {
+      "id": "l-bracket",
+      "name": "L-Bracket / Fixed-Angle Bracket",
+      "strength": "Very High",
+      "hardwareNeeded": "2x Makedo Scru (or folded cardboard gusset)",
+      "howTo": "Mount a 3D-printed 90 deg or 120 deg bracket across an inside corner seam — or fold a double-layer cardboard triangle gusset.",
+      "bestFor": "Market stall counter shelves, A-frame peaks, periscope elbows."
+    },
+    {
+      "id": "fastener-pivot",
+      "name": "Reusable Fastener / Pivot Joint",
+      "strength": "High (supports rotation)",
+      "hardwareNeeded": "Makedo Scru / Scru+, 0.75 in printed bolt, or brass brad",
+      "howTo": "Punch a centered hole through overlapping panels and leave the nut/fastener slightly loose for moving wheels, gears, or hinged doors.",
+      "bestFor": "Racer axles, gear bots, robot arms."
+    }
+  ]
+}

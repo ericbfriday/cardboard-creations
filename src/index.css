@@ -1,0 +1,689 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Palette and type follow the brief: drafting blue, blueprint paper,
+ * drafting ink, safety orange for ChompSaw and the one primary action, amber/teal for
+ * the quick tags and Safe-Saw badges. The *-ink shades are the text-safe versions of
+ * the accents (the bright fills fail 4.5:1 under body text).
+ */
+@theme {
+  --color-draft: #1b3b6f;
+  --color-draft-deep: #12295a;
+  --color-ink: #132238;
+  --color-ink-soft: #3a4b66;
+  --color-ink-mute: #5a6a85;
+  --color-rule: #c5d0e0;
+  /* Control borders: 3.3:1 on white and 3.1:1 on paper, clearing the 3:1 non-text minimum. */
+  --color-rule-strong: #7a8ead;
+  --color-paper: #f6f8fb;
+  --color-sheet: #ffffff;
+  --color-wall: #e9edf3;
+  --color-well: #eef2f7;
+  --color-orange: #e85d04;
+  --color-orange-ink: #9a3d00;
+  --color-orange-soft: #fdeadd;
+  --color-amber: #f4a261;
+  --color-amber-soft: #fbebdc;
+  --color-teal: #2a9d8f;
+  --color-teal-ink: #14695f;
+  --color-teal-soft: #dcf0ed;
+
+  /* System stacks: Inter / JetBrains Mono when installed, coherent fallbacks otherwise. No network fonts. */
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --shadow-sheet: 1px 2px 0 rgb(19 34 56 / 0.06), 0 8px 20px -12px rgb(19 34 56 / 0.25);
+  --shadow-lift: 2px 4px 0 rgb(19 34 56 / 0.06), 0 18px 30px -14px rgb(19 34 56 / 0.35);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-wall font-sans text-ink antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  /* Headings inherit their colour so they sit correctly on dark bands as well as paper. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold;
+    overflow-wrap: anywhere;
+  }
+  /* One visible focus style everywhere; 3.3:1 against paper, 3.1:1 against the blue band. */
+  :focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+  .focus-ink:focus-visible {
+    outline-color: var(--color-draft);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-amber) 60%, white);
+    color: var(--color-ink);
+  }
+  button,
+  [role='button'],
+  summary,
+  label {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility pegboard {
+  background-color: var(--color-wall);
+  background-image: radial-gradient(
+    circle at 1.5px 1.5px,
+    color-mix(in srgb, var(--color-draft) 24%, transparent) 1.5px,
+    transparent 1.9px
+  );
+  background-size: 24px 24px;
+}
+
+/* Garage pegboard in the blue header band: pale holes instead of dark ones. */
+@utility pegboard-light {
+  background-image: radial-gradient(
+    circle at 1.5px 1.5px,
+    rgb(255 255 255 / 0.16) 1.5px,
+    transparent 1.9px
+  );
+  background-size: 24px 24px;
+}
+
+/* A monospace callout inside running text: a tool, a dimension, a fastener count. */
+@utility callout {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--color-draft);
+  background: color-mix(in srgb, var(--color-draft) 8%, transparent);
+  padding: 0 0.3em;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The drafting stamp that lands on a sheet spun out of the recycling bin. */
+@utility stamp-in {
+  animation: stamp-in 460ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.7);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+@utility sheet-in {
+  animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Thin, quiet scrollbars inside the sheet and popovers. */
+@utility quiet-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule-strong) transparent;
+}
+
+/* A card's title link is stretched over the whole sheet, so the card itself shows the focus ring. */
+.card:has(a:focus-visible) {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+/* A dimensioned pattern keeps its lettering readable on a phone by scrolling sideways. */
+.net-scroll {
+  overflow-x: auto;
+}
+.net-scroll svg {
+  min-width: 40rem;
+}
+@media (min-width: 1024px) {
+  .net-scroll svg {
+    min-width: 0;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Paper-colour fills inside drawings (doorways, slots) match whatever the drawing is mounted on. */
+.drawing {
+  --sheet-bg: var(--color-paper);
+}
+
+/* Native dialog reset for the build sheet. */
+dialog.sheet {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+}
+dialog.sheet::backdrop {
+  background: rgb(18 41 90 / 0.62);
+}
+dialog.sheet[open] {
+  animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---- Print: a single build sheet, or the whole filtered deck, on US Letter ---- */
+@page {
+  size: Letter;
+  margin: 0.5in;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  *,
+  *::before,
+  *::after {
+    outline: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .app-shell {
+    background: none !important;
+  }
+
+  /* On paper the palette collapses to line work: drafting-blue rules, black text, no fills.
+     The colour utilities read these same variables, so borders, tints and muted text follow
+     without a rule per element. Drawings keep their blue through --color-draft. */
+  :root {
+    --color-sheet: #fff;
+    --color-paper: #fff;
+    --color-well: #fff;
+    --color-rule: #8ea6ca;
+    --color-rule-strong: #1b3b6f;
+    --color-ink-soft: #222;
+    --color-ink-mute: #555;
+    --color-amber: #1b3b6f;
+    --color-amber-soft: #fff;
+    --color-teal: #1b3b6f;
+    --color-teal-soft: #fff;
+    --color-orange: #1b3b6f;
+    --color-orange-ink: #1b3b6f;
+  }
+  .drawing {
+    --sheet-bg: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .callout {
+    background: none !important;
+    color: #000 !important;
+  }
+  .eyebrow {
+    font-size: 7.5pt;
+  }
+  [data-pill] {
+    gap: 4px;
+    padding: 1px 5px;
+    font-size: 8pt;
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #1b3b6f !important;
+  }
+  [data-pill] svg {
+    width: 11px;
+    height: 11px;
+  }
+  .callout-number {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+  .note-text {
+    padding: 5px 10px;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+  .note > .eyebrow {
+    padding: 4px 10px;
+  }
+  .drawing svg {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* A printed checklist is for ticking with a pencil: boxes print empty whatever the screen shows. */
+  .check-item .check-box {
+    width: 14px;
+    height: 14px;
+    background: #fff !important;
+    border: 1pt solid #1b3b6f !important;
+  }
+  .check-item .check-box svg {
+    display: none !important;
+  }
+  .check-item[data-done='true'] span {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+
+  /* ---- Build sheet: while one is open it is the only thing that prints ---- */
+  html[data-sheet-open] .app-shell,
+  html:not([data-sheet-open]) dialog.sheet {
+    display: none !important;
+  }
+  html[data-sheet-open] dialog.sheet {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    height: auto;
+    margin: 0;
+    border: 0;
+    transform: none;
+    overflow: visible;
+  }
+  dialog.sheet::backdrop {
+    display: none;
+  }
+  .sheet-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  dialog.sheet article {
+    margin: 0;
+    border: 1.5pt solid var(--color-draft);
+  }
+  .stamp-in {
+    display: none !important;
+  }
+
+  /* Two columns as a table row: a row taller than the page splits between pages, cell by cell,
+     and the divider between the cells is drawn down every page. */
+  .sheet-grid {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    padding: 0;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+  .sheet-grid > div {
+    display: table-cell;
+    width: 50%;
+    vertical-align: top;
+    padding: 3mm 5mm 4mm;
+  }
+  .sheet-grid > div + div {
+    border-left: 1px solid var(--color-rule);
+  }
+  .sheet-grid figure {
+    width: 78%;
+  }
+  .sheet-grid > div > :not(:last-child) {
+    margin-bottom: 18px;
+  }
+  .sheet-grid :is(figure, dl, li) {
+    break-inside: avoid;
+  }
+  .sheet-grid :is(p, dd, h3, a) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .sheet-grid .eyebrow {
+    font-size: 7.5pt;
+  }
+  .sheet-grid section h3:not(.eyebrow) {
+    font-size: 10pt;
+  }
+  /* Build time and builder fit already sit in the printed title block, so the list stops at tools. */
+  .sheet-grid dl > :nth-child(n + 5) {
+    display: none;
+  }
+  /* The checklist repeats the cut steps and joint tips as rows to tick, so on paper it is the
+     only copy; the fastener counts stay above it. */
+  .sheet-grid section[aria-labelledby='sheet-cut'],
+  .sheet-joints > :is(.eyebrow, ul) {
+    display: none;
+  }
+  .sheet-joints > .fasteners {
+    margin-top: 0;
+  }
+  #sheet-printables ~ ul {
+    gap: 8px;
+  }
+  #sheet-printables ~ ul > li > * {
+    padding: 3px 8px;
+  }
+  #sheet-printables ~ ul > li > div:first-child {
+    gap: 8px;
+  }
+  #sheet-printables ~ ul > li > div:first-child > span svg {
+    width: 24px;
+    height: 24px;
+  }
+  #sheet-printables ~ ul p > span {
+    font-size: 8pt;
+  }
+  #sheet-printables ~ ul dl {
+    gap: 2px 10px;
+    font-size: 8.5pt;
+  }
+  #sheet-printables ~ ul > li > div:last-child {
+    gap: 2px 12px;
+  }
+  /* On paper a link is worth only as its address; a no-break space keeps the label with it. */
+  .sheet-grid a[href] {
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .sheet-grid a[href] :is(.link-label, .link-host),
+  .sheet-grid a[href] svg {
+    display: none;
+  }
+  .sheet-grid a[href]::before {
+    content: attr(data-print) ':\00a0';
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .sheet-grid a[href]::after {
+    content: attr(data-href);
+    font-family: var(--font-mono);
+    font-size: 8pt;
+  }
+  .sheet-grid .check-item label {
+    padding: 2px 10px;
+  }
+  dialog.sheet > .sheet-scroll > article > footer {
+    padding: 3px 0;
+  }
+  .sheet-grid .check-item span:last-child {
+    font-size: 8.5pt;
+  }
+
+  /* ---- Deck: every card in the filtered deck as a compact workshop card, two to a row ---- */
+  .deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+    margin-top: 12px;
+  }
+  .deck-grid > li,
+  .card {
+    break-inside: avoid;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: 44% minmax(0, 1fr);
+    grid-template-areas:
+      'thumb heading'
+      'thumb tools'
+      'materials materials'
+      'meta meta'
+      'cut cut'
+      'joints joints';
+    border: 1pt solid var(--color-draft);
+  }
+  .card-body {
+    display: contents;
+  }
+  .card-drawing {
+    grid-area: thumb;
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    border-bottom: 0;
+    border-right: 1pt solid var(--color-draft);
+  }
+  /* At thumbnail size a drawing's notes would print as specks; the full sheet carries them. */
+  .card-drawing svg text {
+    display: none;
+  }
+  .card-heading {
+    grid-area: heading;
+    padding: 8px 10px 0 12px;
+  }
+  .card-heading a::after {
+    content: none;
+  }
+  .card-heading h3 {
+    font-size: 12pt;
+    line-height: 1.15;
+  }
+  .card-tagline {
+    display: none;
+  }
+  .card-tools {
+    grid-area: tools;
+    gap: 4px;
+    padding: 6px 10px 8px 12px;
+  }
+  .card-materials {
+    grid-area: materials;
+    gap: 4px;
+    padding: 6px 10px;
+    border-top: 1px solid var(--color-rule);
+  }
+  /* The title block closes up to one ruled line: code | tier · time | builder. */
+  .card-titleblock {
+    grid-area: meta;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    border-top: 1pt solid var(--color-draft);
+    border-bottom: 0;
+    font-size: 8pt;
+  }
+  .card-titleblock > div {
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+  .card-titleblock > div:last-child {
+    flex: 1 0 auto;
+    white-space: normal;
+  }
+  .card-titleblock .eyebrow {
+    display: none;
+  }
+  .card-titleblock > div > span {
+    display: inline;
+  }
+  .card-titleblock > div:nth-child(2) > span:not(.eyebrow) + span::before {
+    content: '· ';
+  }
+  .card-cutlist {
+    grid-area: cut;
+    padding: 6px 10px 2px;
+    border-top: 1pt solid var(--color-draft);
+  }
+  .card-cutlist ol {
+    margin-top: 5px;
+  }
+  .card-cutlist ol > li {
+    gap: 8px;
+  }
+  .card-cutlist ol > li:not(:last-child) {
+    margin-bottom: 4px;
+  }
+  .card-cutlist p {
+    font-size: 8.5pt;
+    line-height: 1.32;
+  }
+  .card-joints {
+    grid-area: joints;
+    padding: 4px 10px 8px;
+  }
+  .card-joints > .eyebrow {
+    display: none;
+  }
+  .card-joints ul {
+    align-items: center;
+    gap: 4px 6px;
+  }
+  .card-joints ul::before {
+    content: 'JOINTS';
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+  }
+  .card-joints ul > li {
+    padding: 2px 6px;
+    font-size: 8pt;
+  }
+  .card-joints > p {
+    margin-top: 4px;
+    font-size: 8pt;
+    gap: 4px 8px;
+  }
+  .card-joints > p span {
+    font-size: inherit;
+  }
+
+  /* ---- Block and plan sheets: one column on paper, every drawing kept whole ---- */
+  .mod-sheet .mod-grid {
+    display: block;
+    padding: 4mm 5mm 5mm;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+  .mod-sheet .mod-grid > div + div {
+    margin-top: 6mm;
+  }
+  .mod-sheet .mod-grid > div > :not(:last-child) {
+    margin-bottom: 5mm;
+  }
+  .mod-sheet :is(p, dd, dt, h3, li, a, td, th, figcaption, span) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .mod-sheet .eyebrow {
+    font-size: 7.5pt;
+  }
+  .mod-sheet section h3:not(.eyebrow) {
+    font-size: 10pt;
+  }
+  /* Drawings, notes, table rows and list rows are kept whole; the text sections between them may flow across pages. */
+  .mod-sheet :is(.keep, figure, tr, li, .note, svg[role='img']) {
+    break-inside: avoid;
+  }
+  .mod-sheet :is(.net-scroll, .overflow-x-auto) {
+    overflow: visible;
+  }
+  .mod-sheet .net-scroll svg,
+  .mod-sheet table {
+    min-width: 0 !important;
+  }
+  .mod-sheet svg[role='img'] {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* On paper the cut list's links go nowhere: they print as plain names. */
+  .mod-sheet a[href] {
+    text-decoration: none;
+  }
+
+  /* ---- Full-size pattern tiles: one US Letter page each, at exactly 1:1 ----
+     The page box is 7.5 × 10 in (Letter less the 1/2 in margin). The tile is a hair smaller so nothing scales,
+     and each SVG is sized in inches: one user unit is one inch on the paper. */
+  .tile-page {
+    width: 7.4in;
+    height: 9.9in;
+    margin: 0 auto;
+    padding-top: 0.1in;
+    break-before: page;
+    break-inside: avoid;
+    overflow: hidden;
+  }
+  .tile-page > svg {
+    display: block;
+    width: 7.4in;
+    height: 9.4in;
+  }
+  .tile-caption {
+    display: flex;
+    height: 0.4in;
+    align-items: center;
+    justify-content: space-between;
+    color: #000;
+    font-family: var(--font-mono);
+    font-size: 8pt;
+  }
+  /* The wall views run the full width of the sheet, below the two columns. */
+  .mod-sheet .mod-views {
+    padding: 0 5mm 5mm;
+  }
+  /* No side padding here: the tiles are 7.4 in wide and the page box is 7.5 in less the border. */
+  .mod-sheet .mod-tiles {
+    padding: 0;
+  }
+  /* The foot of a sheet stays with the text above it instead of taking a page of its own. */
+  .mod-sheet > footer.print-only,
+  .mod-sheet > footer.print-only > div {
+    padding: 0 5mm;
+    break-inside: avoid;
+    break-before: avoid;
+  }
+  /* Two lines of text, one under the other: nothing for a page break to fall between. */
+  .mod-sheet > footer.print-only > div {
+    display: block;
+  }
+  .mod-sheet > footer.print-only > div > span {
+    display: block;
+    padding-block: 1px;
+  }
+  /* The four walls a little narrower than the sheet, so they and the footer share one page. */
+  .mod-sheet .mod-views > ul {
+    max-width: 160mm;
+    margin-inline: auto;
+  }
+}

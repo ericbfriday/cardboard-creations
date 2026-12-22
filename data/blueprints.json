@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "1.0.0",
+  "blueprints": [
+    {
+      "id": "bp-001",
+      "code": "BP-001",
+      "title": "Slotted Tabletop Creature Kit",
+      "tagline": "Glue-free modular monster parts you can remix endlessly.",
+      "materials": ["Shipping Boxes", "Thin Packaging"],
+      "buildTimeTier": "15-Minute Craft",
+      "estimatedMinutes": 15,
+      "ageFit": "solo",
+      "builderRole": "Ages 6–8 Solo",
+      "recommendedTools": ["ChompSaw", "Makedo Safe-Saw"],
+      "thicknessNote": "Ideal on single-wall cardboard <=3 mm for ChompSaw; use Safe-Saw small teeth on thicker box flaps.",
+      "svgMotif": "slotted-creature",
+      "threeStepCutList": [
+        "Cut 8–12 geometric shapes (circles, triangles, wings, horns) each larger than your hand if using the Safe-Saw.",
+        "Mark 2–4 slot notches around each shape's edge — never cut deeper than halfway across a piece.",
+        "Widen each notch into a snug rectangular channel (or narrow V-wedge) so mating cardboard slides in cleanly."
+      ],
+      "jointTips": [
+        {
+          "type": "Slot Joint",
+          "tip": "Test-fit one pair first; for thick corrugated boxes, cut two parallel slits about one cardboard-thickness apart instead of a single slit."
+        },
+        {
+          "type": "No-Glue Lock",
+          "tip": "Add an angled cross-brace shape connecting at least two pieces to keep tall creatures from tipping."
+        }
+      ],
+      "printableIds": [],
+      "safetyNote": "Keep ChompSaw material <=3 mm thick and supervise young makers. Seal finished shapes with acrylic paint for durability."
+    },
+    {
+      "id": "bp-002",
+      "code": "BP-002",
+      "title": "Tube & Channel Marble Run",
+      "tagline": "Wall-lean or box-mounted marble track with staggered drop chutes.",
+      "materials": ["Paper Towel Tubes", "Shipping Boxes"],
+      "buildTimeTier": "15-Minute Craft",
+      "estimatedMinutes": 15,
+      "ageFit": "solo",
+      "builderRole": "Ages 6–8 Solo",
+      "recommendedTools": ["Makedo Safe-Saw", "ChompSaw"],
+      "thicknessNote": "Use a flattened shipping box as the rigid backboard; slice half-tubes along length carefully with small saw teeth.",
+      "svgMotif": "marble-run",
+      "threeStepCutList": [
+        "Cut one large shipping-box side panel flat to serve as the angled backing board.",
+        "Saw 2–3 paper towel tubes lengthwise into U-shaped open troughs (or keep one whole as a vertical drop tunnel).",
+        "Cut 3–4 short guard strips (1 in wide using ChompSaw Fence or ruler + Safe-Saw) to keep marbles from jumping turns."
+      ],
+      "jointTips": [
+        {
+          "type": "Step-Bracket",
+          "tip": "Attach 3D-printed Step-Brackets (2x Makedo Scru each) to float outer guide rails above the backboard for clean ball channels."
+        },
+        {
+          "type": "Flange Tab",
+          "tip": "Cut short radial fringe tabs at the bottom of the vertical drop tube, splay outward, and pin down with tape or a cardboard donut ring."
+        }
+      ],
+      "printableIds": ["makedo-step-bracket", "hukru-step-bracket", "chomp-nuts-bolts"],
+      "safetyNote": "ChompSaw cannot accept intact rigid tubes directly — flatten or slit paper towel tubes safely before trimming edges."
+    },
+    {
+      "id": "bp-003",
+      "code": "BP-003",
+      "title": "Egg Carton Gear & Treasure Bot",
+      "tagline": "Compact desk robot with hinged jaw and rotating arm gears.",
+      "materials": ["Egg Cartons", "Paper Towel Tubes", "Shipping Boxes"],
+      "buildTimeTier": "15-Minute Craft",
+      "estimatedMinutes": 15,
+      "ageFit": "solo",
+      "builderRole": "Ages 6–8 Solo",
+      "recommendedTools": ["ChompSaw"],
+      "thicknessNote": "Use ChompSaw Circle Guide for crisp wheel/gear discs (<=3 mm) and Hole Punch for centered pivot holes.",
+      "svgMotif": "gear-bot",
+      "threeStepCutList": [
+        "Detach the egg carton lid and trim two clean 4-cup blocks for the robot torso and head.",
+        "Use the ChompSaw Circle Guide to cut 2–4 gear discs (1.5–2 in radius) from flat shipping-box scraps.",
+        "Trim one paper towel tube into two short arm cuffs and punch pivot holes through the arms and torso side flaps."
+      ],
+      "jointTips": [
+        {
+          "type": "Bolt / Brad Pivot",
+          "tip": "Join moving arm discs to the torso using 0.75 in 3D-printed ChompSaw bolts (ideal for 2 layers) or brass brads so they rotate freely."
+        },
+        {
+          "type": "Folded Tab",
+          "tip": "Leave a 1/2 in cardboard flap along the back of the carton lid to fold flat and anchor a stiff cardboard spine."
+        }
+      ],
+      "printableIds": ["chomp-nuts-bolts", "makedo-lego-adapter"],
+      "safetyNote": "Molded paper egg cartons crush easily under heavy force; press gently when punching pivot holes."
+    },
+    {
+      "id": "bp-004",
+      "code": "BP-004",
+      "title": "Precision Racer Chassis",
+      "tagline": "Fence-ripped frame strips with smooth Circle Guide wheels.",
+      "materials": ["Shipping Boxes", "Paper Towel Tubes"],
+      "buildTimeTier": "15-Minute Craft",
+      "estimatedMinutes": 15,
+      "ageFit": "solo",
+      "builderRole": "Ages 6–8 Solo",
+      "recommendedTools": ["ChompSaw"],
+      "thicknessNote": "Single-wall corrugated cardboard <=3 mm works best with the ChompSaw Table Accessories Set.",
+      "svgMotif": "racer-chassis",
+      "threeStepCutList": [
+        "Lock the ChompSaw Fence to 2–3 in to rip two identical straight chassis rails and one wider center deck.",
+        "Set the Circle Guide radius (2–2.5 in) and cut four smooth, identical wheels from single-wall box cardboard.",
+        "Cut two paper towel tube spacers as wheel-hub bushings and punch matching axle holes through both rails."
+      ],
+      "jointTips": [
+        {
+          "type": "Tab & Slot",
+          "tip": "Cut two cross-slats with end tabs that slide into narrow slots on the side rails to stop the frame from racking."
+        },
+        {
+          "type": "3D-Printed Bolt Axle",
+          "tip": "Thread 1 in or 1.5 in printed ChompSaw bolts through wheels and spacers, tightening nuts loosely for low-friction spin."
+        }
+      ],
+      "printableIds": ["chomp-nuts-bolts", "chomp-vacuum-drawer"],
+      "safetyNote": "Keep fingers clear of the lid slots while sliding the Fence thumb screw; unplug ChompSaw when swapping lids."
+    },
+    {
+      "id": "bp-005",
+      "code": "BP-005",
+      "title": "Box-Tube Explorer Periscope",
+      "tagline": "90-degree bent cardboard tunnel built for backyard peeking.",
+      "materials": ["Shipping Boxes", "Paper Towel Tubes"],
+      "buildTimeTier": "15-Minute Craft",
+      "estimatedMinutes": 15,
+      "ageFit": "solo",
+      "builderRole": "Ages 6–8 Solo",
+      "recommendedTools": ["Makedo Safe-Saw", "ChompSaw"],
+      "thicknessNote": "Score long fold lines cleanly with the Makedo Fold-Roller or ChompShop Scoring Tool before bending.",
+      "svgMotif": "periscope",
+      "threeStepCutList": [
+        "Cut one flat rectangle (12 × 16 in) from a shipping box and score three parallel fold lines every 4 in to form a square column.",
+        "Cut two opposing 45-degree corner triangles at the top and bottom using the ChompSaw Angle Guide (set to 45 deg / three 15-deg ticks) or ruler.",
+        "Cut a paper towel tube collar into an eyepiece ring and trim a viewing window opening near the base."
+      ],
+      "jointTips": [
+        {
+          "type": "L-Bracket",
+          "tip": "Pin the square column seam shut with 2–3 Makedo Scrus and lock the viewing elbows with 90 deg angle brackets or double-folded cardboard gussets."
+        },
+        {
+          "type": "Flange Tab",
+          "tip": "Fringe the paper towel tube eyepiece into 6 short tabs, fold outward, and secure inside the bottom viewing window."
+        }
+      ],
+      "printableIds": ["hukru-angle-brackets", "makedo-scru-bit"],
+      "safetyNote": "Use plastic craft mirror sheets or foil-wrapped cardboard inside the 45-degree slots — never breakable glass."
+    },
+    {
+      "id": "bp-006",
+      "code": "BP-006",
+      "title": "Soft-Edge Shield & Armor Cuff",
+      "tagline": "Fast wearable gear with softened edges for active play.",
+      "materials": ["Shipping Boxes", "Egg Cartons"],
+      "buildTimeTier": "15-Minute Craft",
+      "estimatedMinutes": 15,
+      "ageFit": "collab",
+      "builderRole": "Ages 3–5 Play-In / Collab",
+      "recommendedTools": ["Makedo Safe-Saw"],
+      "thicknessNote": "Safe-Saw intentionally softens cardboard edges during cutting, reducing paper-cut risk on costumes and wearables.",
+      "svgMotif": "knight-shield",
+      "threeStepCutList": [
+        "Perforate a large shield silhouette with the Fold-Roller (bigger than the maker's forearm) and saw around with the Safe-Saw.",
+        "Cut 2 rectangular arm-strap strips (2 in wide) or prep a soft scrap ribbon/fabric strip for the rear grip.",
+        "Snip individual egg-carton cups to create lightweight, crush-safe shield bosses or shoulder studs."
+      ],
+      "jointTips": [
+        {
+          "type": "Fab-Grab Strap",
+          "tip": "Use two 3D-printed Fab-Grab brackets (2x Makedo Scru each) to clamp a fabric strap across the back without tearing the cloth."
+        },
+        {
+          "type": "Folded Tab",
+          "tip": "Cut shallow slits around each egg-carton cup base to splay flat tabs and bolt them to the shield face with Scrus."
+        }
+      ],
+      "printableIds": ["makedo-fab-grab"],
+      "safetyNote": "Always double-check Scru tips on the inside face of wearables so no protruding points scratch arms or clothing."
+    },
+    {
+      "id": "bp-007",
+      "code": "BP-007",
+      "title": "A-Frame Reading Nook Fort",
+      "tagline": "Sturdy weekend hideout sized for pillows, books, and a younger builder.",
+      "materials": ["Shipping Boxes"],
+      "buildTimeTier": "Weekend Fort",
+      "estimatedMinutes": 120,
+      "ageFit": "collab",
+      "builderRole": "Ages 3–5 Play-In / Collab",
+      "recommendedTools": ["Makedo Safe-Saw"],
+      "thicknessNote": "Best with large double-wall shipping boxes; use Makedo Scru+ (up to 5 layers) wherever roof panels overlap.",
+      "svgMotif": "a-frame-fort",
+      "threeStepCutList": [
+        "Flatten two large shipping boxes and join the long edges to form two big triangular gable walls and two sloped roof panels.",
+        "Trace a tall arched doorway and two side porthole windows with the Fold-Roller, then punch guide holes every 1 in and 'join the dots' with the Safe-Saw.",
+        "Cut 4–6 heavy rectangular cross-ties (3 in wide) from leftover flaps to brace the base edges so the A-frame cannot splay outward."
+      ],
+      "jointTips": [
+        {
+          "type": "Tab & Slot",
+          "tip": "Cut wide wall tabs along the roof slopes that drop into reinforced interior slots on the front and back gables."
+        },
+        {
+          "type": "Angle Bracket & Hinge",
+          "tip": "Reinforce the ridge peak with 120 deg printed Angle Brackets (2x Scru each) and hang a working reading-nook flap door with 2 Free-Swinging Hinges."
+        }
+      ],
+      "printableIds": ["makedo-hinge", "hukru-angle-brackets", "makedo-scru-bit"],
+      "safetyNote": "Build with an older builder or adult cutting heavy panels and a younger builder helping twist Scrus in accessible low spots. Keep roof weight light."
+    },
+    {
+      "id": "bp-008",
+      "code": "BP-008",
+      "title": "Crawl-In Space Capsule & Hatch",
+      "tagline": "Multi-panel cockpit with hinged hatch, tube thrusters, and control buttons.",
+      "materials": ["Shipping Boxes", "Paper Towel Tubes", "Egg Cartons"],
+      "buildTimeTier": "Weekend Fort",
+      "estimatedMinutes": 150,
+      "ageFit": "collab",
+      "builderRole": "Ages 3–5 Play-In / Collab",
+      "recommendedTools": ["Makedo Safe-Saw", "ChompSaw"],
+      "thicknessNote": "Cut big capsule walls with Safe-Saw + Fold-Roller; use ChompSaw for thin dashboard dials and switch plates.",
+      "svgMotif": "space-capsule",
+      "threeStepCutList": [
+        "Score 5–6 equal vertical panels on a giant flattened box with the Fold-Roller so it bends cleanly into a faceted capsule shell.",
+        "Saw a U-shaped side entry hatch (leaving one side connected or cut free for a printed hinge) and add two round viewing portholes.",
+        "Prep a curved interior dashboard by cutting button-cup rows from egg cartons and thruster exhausts from paper towel tubes."
+      ],
+      "jointTips": [
+        {
+          "type": "Free-Swinging Hinge",
+          "tip": "Mount the entry hatch using 2–3 Free-Swinging Hinges (0–270 deg movement) attached with Scru+ fasteners for repeated crawling in and out."
+        },
+        {
+          "type": "Flange Tab + Donut Ring",
+          "tip": "Attach rear paper towel tube thrusters with splayed flange tabs capped by a cardboard donut ring on the inside wall so they don't pull out."
+        }
+      ],
+      "printableIds": ["makedo-hinge", "makedo-scru-bit", "makedo-microbit-mount"],
+      "safetyNote": "Safe-Saw softened edges help prevent scrapes on crawl-through hatches. Use the Scru-Bit only in a low-torque cordless screwdriver — never a power drill."
+    },
+    {
+      "id": "bp-009",
+      "code": "BP-009",
+      "title": "Popup Market Stall & Awning",
+      "tagline": "Walk-up pretend-play counter with fabric curtain and egg-carton produce.",
+      "materials": ["Shipping Boxes", "Paper Towel Tubes", "Egg Cartons"],
+      "buildTimeTier": "Weekend Fort",
+      "estimatedMinutes": 110,
+      "ageFit": "collab",
+      "builderRole": "Ages 3–5 Play-In / Collab",
+      "recommendedTools": ["Makedo Safe-Saw", "ChompSaw"],
+      "thicknessNote": "Combine Safe-Saw for the main kiosk box with ChompSaw Fence rips for awning fascia slats and price signs.",
+      "svgMotif": "market-stall",
+      "threeStepCutList": [
+        "Cut a wide rectangular serving window in the front of a tall shipping box, keeping the bottom cutout flap folded outward as a shelf counter.",
+        "Splice two paper towel tubes end-to-end inside a tight cardboard collar sleeve to create two front awning support poles.",
+        "Detach egg carton bottoms for produce sorting trays and rip uniform signage slats (3 in wide) with the ChompSaw Fence."
+      ],
+      "jointTips": [
+        {
+          "type": "L-Bracket",
+          "tip": "Brace the fold-down counter shelf underneath with two triangular cardboard gussets or 90 deg printed Angle Brackets."
+        },
+        {
+          "type": "Fab-Grab Awning",
+          "tip": "Clip a lightweight kitchen towel or sheet onto the roof edge and awning poles using 3–4 Fab-Grab brackets so it disassembles cleanly for laundry."
+        }
+      ],
+      "printableIds": ["makedo-fab-grab", "hukru-angle-brackets", "hukru-hinge-takeapart"],
+      "safetyNote": "Confirm the serving window sits at a comfortable height for your younger builder and weight the bottom interior flaps with books or bins to prevent tipping."
+    },
+    {
+      "id": "bp-010",
+      "code": "BP-010",
+      "title": "Drawbridge Castle Gatehouse",
+      "tagline": "Crenellated fort entrance with hinged drawbridge and twin turrets.",
+      "materials": ["Shipping Boxes", "Paper Towel Tubes"],
+      "buildTimeTier": "Weekend Fort",
+      "estimatedMinutes": 165,
+      "ageFit": "collab",
+      "builderRole": "Ages 3–5 Play-In / Collab",
+      "recommendedTools": ["Makedo Safe-Saw", "ChompSaw"],
+      "thicknessNote": "Use Scru+ (5-layer reach) for joining corner turret braces; cut repeating battlement notches cleanly with the ChompSaw Angle Guide or Fence.",
+      "svgMotif": "castle-gate",
+      "threeStepCutList": [
+        "Cut matching castellated battlements (repeated square notches) along the top edges of three large box walls.",
+        "Saw a tall rectangular drawbridge gate out of the center panel, keeping the detached door piece intact to become the lowering ramp.",
+        "Trim four paper towel tubes (or shipping tube segments) with vertical side slots to cap the front gatehouse corners as turret peaks."
+      ],
+      "jointTips": [
+        {
+          "type": "Free-Swinging Hinge + Rope",
+          "tip": "Attach the bottom edge of the drawbridge with 3 Free-Swinging Hinges and lace soft cotton cord through top corner holes to raise and lower it."
+        },
+        {
+          "type": "Slot + Step-Bracket",
+          "tip": "Anchor side walls with deep interlocking slots and float a rear parapet walkway using Step-Brackets as spacers."
+        }
+      ],
+      "printableIds": ["makedo-hinge", "makedo-step-bracket", "makedo-scru-bit"],
+      "safetyNote": "Tie drawbridge cords short enough to avoid entanglement hazards during unsupervised play; supervise under-3s around small loose Scrus."
+    }
+  ]
+}
