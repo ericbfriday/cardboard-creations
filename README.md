@@ -33,6 +33,58 @@ npm run typecheck  # tsc --noEmit
 npm run preview    # serve the build locally
 ```
 
+## Publish it
+
+The site is hosted on **ZCode Sites** as *Cardboard Creations* at
+https://cardboard-creations-ywcb.zai-ai.site. It is public: anyone with the link can open it.
+`.zcode-site.json` in the project root links the repo to that site and holds only the site id and the
+domain, so commit it: a fresh clone can then deploy straight away. Without it `--new` would make a
+second site; use `zcode-site list` to find this one and add `--site <id>` to the deploy instead.
+
+To publish a change, ask ZCode to deploy the site (`/site-deploy`). It runs the steps below, which
+also work by hand from the project root. `zcode-site` there means `node` plus the script of ZCode's
+`site-deploy` skill (the newest version folder in it); `zcode-site help` prints the full reference:
+
+```
+~/.zcode/cli/plugins/cache/zcode-plugins-official/zcode-site/<version>/skills/site-deploy/scripts/zcode-site.mjs
+```
+
+```sh
+npm run build                           # writes a fresh dist/index.html
+zcode-site check .zcode-site/stage      # starts start.sh; wants {"status":"live","httpStatus":200}
+zcode-site deploy .zcode-site/stage     # uploads the stage and updates the live site
+```
+
+Build the stage from scratch between the build and the check (delete the old one first). It holds
+three files and nothing else:
+
+```
+.zcode-site/stage/
+├── start.sh            # the skill's templates/static.sh, unchanged, LF line endings
+├── static-server.mjs   # the skill's templates/static-server.mjs
+└── dist/               # a copy of dist/
+```
+
+- **What is uploaded:** only those three files, about 160 kB packed, with the JSON data inlined in
+  `dist/index.html`. No `node_modules`, and no source, docs or other repo files leave the machine.
+- **How it starts:** `start.sh` serves `dist/` with ZCode's zero-dependency static server on port
+  3000. The deploy succeeds once `GET /` answers below 500 within 90 s. If it fails, the previous
+  version keeps serving and `zcode-site logs <deploymentId>` says why.
+- **The badge:** the platform adds its own small "ZCode" badge script to the live page
+  (`/.__zcode/zcode-site.js`), the only difference from `dist/index.html`. `zcode-site badge hide`
+  removes it on paid plans.
+- **The address:** the first deploy was `zcode-site deploy .zcode-site/stage --new --name "Cardboard
+  Creations" --prefix cardboard-creations`, which wrote `.zcode-site.json`. Every later one leaves out
+  `--new` and keeps the address. `zcode-site prefix <prefix>` changes it, and the old address stops
+  working at once.
+- **Saved data:** `localStorage` belongs to one address. Cards, stars, checklists and labels saved on
+  the site are not in a local copy (`npm run dev`, `npm run preview`, a file opened from disk), or
+  the other way round; **Export JSON** on one and **Import JSON** on the other moves them.
+- **Afterwards:** `zcode-site status` shows the site `online`, and `zcode-site analytics` (default:
+  last 7 days) counts visits. If `status` shows `offline` with `offlineReason` `review_rejected`,
+  ZCode's content review rejected the live version: change the content and deploy again.
+  `/site-usage` shows the plan's quota, and deploying is paused while one is exceeded.
+
 ## Use it
 
 - **Blueprint Deck** filters by material (any selected / have all), build time, builder fit, tool
